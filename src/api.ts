@@ -39,7 +39,7 @@ export async function fetchAllLogs(): Promise<LogEntry[]> {
 }
 
 export async function fetchLogDetails(id: string): Promise<any> {
-  return request(`/logs/${id}/details`);
+  return request(`/logs/${id}`);
 }
 
 export async function fetchFacets(): Promise<any> {
