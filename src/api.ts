@@ -19,7 +19,7 @@ export type LogEntry = {
 
 async function request(path: string): Promise<any> {
   try {
-    const res = await fetch(`${BASE}${path}`);
+    const res = await fetch(`${BASE}${path}`, { cache: 'no-store' });
     if (!res.ok) {
       showError();
       return null;
