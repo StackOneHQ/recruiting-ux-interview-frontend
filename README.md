@@ -6,11 +6,11 @@ sorting, pagination and a detail view.
 ## Setup
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-App runs at http://localhost:5173. It talks to a hosted API — the base URL and
+App runs at http://localhost:5175. It talks to a hosted API — the base URL and
 its Swagger docs URL will be shared with you separately. To point the app at a
 different API, set `VITE_API_BASE` (e.g. in a `.env` file):
 
