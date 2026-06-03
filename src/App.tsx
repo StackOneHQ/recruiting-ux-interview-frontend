@@ -4,6 +4,9 @@ import type { LogEntry } from './api';
 import { LogRow } from './components/LogRow';
 import { DetailModal } from './components/DetailModal';
 
+const selectClass =
+  'rounded border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 shadow-button focus:border-primary/40 focus:outline-none';
+
 export default function App() {
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [filteredLogs, setFilteredLogs] = useState<LogEntry[]>([]);
@@ -75,20 +78,25 @@ export default function App() {
   const formatTime = (iso: string) => new Date(iso).toLocaleString();
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: 24 }}>
-      <h1 style={{ fontSize: 24, marginBottom: 4 }}>Request Logs Explorer</h1>
-      <p style={{ color: '#64748b', marginTop: 0 }}>
-        {filteredLogs.length} logs · {errorCount} errors · avg {avgDuration}ms
+    <div className="mx-auto max-w-[1100px] px-6 py-8">
+      <h1 className="text-2xl font-medium text-ink">Request Logs Explorer</h1>
+      <p className="mt-1 flex items-center gap-3 text-base text-ink-450">
+        <span>{filteredLogs.length} logs</span>
+        <span className="flex items-center gap-1.5">
+          <span className="inline-block h-2 w-2 rounded-full bg-error" />
+          {errorCount} errors
+        </span>
+        <span>avg {avgDuration} ms</span>
       </p>
 
-      <div style={{ display: 'flex', gap: 8, margin: '16px 0', flexWrap: 'wrap' }}>
+      <div className="my-4 flex flex-wrap gap-2">
         <input
           placeholder="Search path, provider, request id..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          style={{ flex: 1, minWidth: 220, padding: '8px 12px', border: '1px solid #cbd5e1', borderRadius: 6 }}
+          className="min-w-[220px] flex-1 rounded border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-300 shadow-button focus:border-primary/40 focus:shadow-active-focus focus:outline-none"
         />
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ padding: '8px' }}>
+        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectClass}>
           <option value="all">All statuses</option>
           {facets &&
             facets.statusCodes.map((c: number, i: number) => (
@@ -97,7 +105,7 @@ export default function App() {
               </option>
             ))}
         </select>
-        <select value={methodFilter} onChange={(e) => setMethodFilter(e.target.value)} style={{ padding: '8px' }}>
+        <select value={methodFilter} onChange={(e) => setMethodFilter(e.target.value)} className={selectClass}>
           <option value="all">All methods</option>
           {facets &&
             facets.methods.map((m: string, i: number) => (
@@ -106,7 +114,7 @@ export default function App() {
               </option>
             ))}
         </select>
-        <select value={providerFilter} onChange={(e) => setProviderFilter(e.target.value)} style={{ padding: '8px' }}>
+        <select value={providerFilter} onChange={(e) => setProviderFilter(e.target.value)} className={selectClass}>
           <option value="all">All providers</option>
           {facets &&
             facets.providers.map((p: string, i: number) => (
@@ -115,46 +123,48 @@ export default function App() {
               </option>
             ))}
         </select>
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} style={{ padding: '8px' }}>
+        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className={selectClass}>
           <option value="timestamp">Newest</option>
           <option value="durationMs">Slowest</option>
           <option value="statusCode">Status</option>
         </select>
       </div>
 
-      <table style={{ width: '100%', borderCollapse: 'collapse', background: 'white', borderRadius: 8 }}>
-        <thead>
-          <tr style={{ textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontSize: 12, color: '#64748b' }}>
-            <th style={{ padding: '8px 12px' }}>ID</th>
-            <th style={{ padding: '8px 12px' }}>Time</th>
-            <th style={{ padding: '8px 12px' }}>Method</th>
-            <th style={{ padding: '8px 12px' }}>Path</th>
-            <th style={{ padding: '8px 12px' }}>Provider</th>
-            <th style={{ padding: '8px 12px' }}>Status</th>
-            <th style={{ padding: '8px 12px' }}>Duration</th>
-          </tr>
-        </thead>
-        <tbody>
-          {pageLogs.map((log, index) => (
-            <LogRow
-              key={index}
-              log={log}
-              rowStyle={{ borderBottom: '1px solid #f1f5f9', cursor: 'pointer' }}
-              onSelect={(l) => setSelectedLog(l)}
-              formatTime={formatTime}
-            />
-          ))}
-        </tbody>
-      </table>
+      <div className="overflow-hidden rounded-lg border border-ink-200 bg-white shadow-card">
+        <table className="w-full border-collapse">
+          <thead>
+            <tr className="border-b border-ink-200 text-left text-xs font-medium uppercase tracking-wide text-ink-600">
+              <th className="px-4 py-3">ID</th>
+              <th className="px-4 py-3">Time</th>
+              <th className="px-4 py-3">Method</th>
+              <th className="px-4 py-3">Path</th>
+              <th className="px-4 py-3">Provider</th>
+              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Duration</th>
+            </tr>
+          </thead>
+          <tbody className="text-sm">
+            {pageLogs.map((log, index) => (
+              <LogRow key={index} log={log} onSelect={(l) => setSelectedLog(l)} formatTime={formatTime} />
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-      <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 16 }}>
-        <button onClick={() => setPage((p) => Math.max(1, p - 1))} style={{ padding: '6px 12px' }}>
+      <div className="mt-4 flex items-center gap-3 text-sm text-ink-600">
+        <button
+          onClick={() => setPage((p) => Math.max(1, p - 1))}
+          className="rounded border border-ink-200 bg-white px-3 py-1.5 text-ink shadow-button hover:border-ink-300"
+        >
           Prev
         </button>
         <span>
           Page {page} of {totalPages}
         </span>
-        <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} style={{ padding: '6px 12px' }}>
+        <button
+          onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+          className="rounded border border-ink-200 bg-white px-3 py-1.5 text-ink shadow-button hover:border-ink-300"
+        >
           Next
         </button>
       </div>

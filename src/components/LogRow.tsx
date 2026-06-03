@@ -3,29 +3,35 @@ import type { LogEntry } from '../api';
 
 type Props = {
   log: LogEntry;
-  rowStyle: React.CSSProperties;
   onSelect: (log: LogEntry) => void;
   formatTime: (iso: string) => string;
 };
 
-function statusColor(code: number) {
-  if (code < 300) return '#16a34a';
-  if (code < 400) return '#ca8a04';
-  return '#dc2626';
+function statusBadge(code: number) {
+  if (code < 300) return 'bg-success-background text-success-foreground';
+  if (code < 400) return 'bg-warning-background text-warning-foreground';
+  return 'bg-error-background text-error-foreground';
 }
 
-function LogRowInner({ log, rowStyle, onSelect, formatTime }: Props) {
+function LogRowInner({ log, onSelect, formatTime }: Props) {
   return (
-    <tr style={rowStyle} onClick={() => onSelect(log)}>
-      <td style={{ padding: '8px 12px', fontFamily: 'monospace', fontSize: 12 }}>{log.id}</td>
-      <td style={{ padding: '8px 12px' }}>{formatTime(log.timestamp)}</td>
-      <td style={{ padding: '8px 12px', fontWeight: 600 }}>{log.method}</td>
-      <td style={{ padding: '8px 12px', fontFamily: 'monospace', fontSize: 12 }}>{log.path}</td>
-      <td style={{ padding: '8px 12px' }}>{log.provider}</td>
-      <td style={{ padding: '8px 12px', color: statusColor(log.statusCode), fontWeight: 700 }}>
-        {log.statusCode}
+    <tr
+      onClick={() => onSelect(log)}
+      className="border-b border-ink-100 last:border-b-0 hover:bg-ink-50 cursor-pointer transition-colors"
+    >
+      <td className="px-4 py-2.5 font-mono text-xs text-ink-600">{log.id}</td>
+      <td className="px-4 py-2.5 text-ink-900 whitespace-nowrap">{formatTime(log.timestamp)}</td>
+      <td className="px-4 py-2.5">
+        <span className="font-mono text-xs font-semibold text-ink-800">{log.method}</span>
       </td>
-      <td style={{ padding: '8px 12px' }}>{log.durationMs} ms</td>
+      <td className="px-4 py-2.5 font-mono text-xs text-ink-900">{log.path}</td>
+      <td className="px-4 py-2.5 text-ink-900">{log.provider}</td>
+      <td className="px-4 py-2.5">
+        <span className={`inline-block rounded-sm px-2 py-0.5 text-xs font-medium ${statusBadge(log.statusCode)}`}>
+          {log.statusCode}
+        </span>
+      </td>
+      <td className="px-4 py-2.5 text-ink-600 tabular-nums">{log.durationMs} ms</td>
     </tr>
   );
 }

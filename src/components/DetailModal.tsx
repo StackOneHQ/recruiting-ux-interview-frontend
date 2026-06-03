@@ -22,35 +22,21 @@ export function DetailModal({ log, onClose }: Props) {
   return (
     <div
       onClick={onClose}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        background: 'rgba(0,0,0,0.4)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}
+      className="fixed inset-0 flex items-center justify-center bg-black/40 p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{
-          background: 'white',
-          borderRadius: 8,
-          padding: 24,
-          width: 640,
-          maxHeight: '80vh',
-          overflow: 'auto'
-        }}
+        className="max-h-[80vh] w-[640px] overflow-auto rounded-lg border border-ink-200 bg-white p-6 shadow-tooltip"
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
-          <h2 style={{ margin: 0, fontSize: 18 }}>{log.id}</h2>
-          <div onClick={onClose} style={{ cursor: 'pointer', fontSize: 20 }}>
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-mono text-base font-medium text-ink">{log.id}</h2>
+          <div onClick={onClose} className="cursor-pointer text-lg text-ink-600 hover:text-ink">
             ✕
           </div>
         </div>
-        {loading && <div>Loading details...</div>}
+        {loading && <div className="text-sm text-ink-600">Loading details...</div>}
         {!loading && details && (
-          <pre style={{ fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+          <pre className="whitespace-pre-wrap break-words rounded border border-ink-200 bg-ink-50 p-3 font-mono text-xs text-ink-900">
             {JSON.stringify(details, null, 2)}
           </pre>
         )}
