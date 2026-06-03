@@ -149,8 +149,8 @@ export default function App() {
             </tr>
           </thead>
           <tbody className="text-sm">
-            {pageLogs.map((log, index) => (
-              <LogRow key={index} log={log} onSelect={(l) => setSelectedLog(l)} formatTime={formatTime} />
+            {pageLogs.map((log) => (
+              <LogRow key={log.method} log={log} onSelect={(l) => setSelectedLog(l)} formatTime={formatTime} />
             ))}
           </tbody>
         </table>
