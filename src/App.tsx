@@ -3,6 +3,7 @@ import { fetchAllLogs, fetchFacets } from './api';
 import type { LogEntry } from './api';
 import { LogRow } from './components/LogRow';
 import { DetailModal } from './components/DetailModal';
+import { Toaster } from './components/Toaster';
 
 const selectClass =
   'rounded border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 shadow-button focus:border-primary/40 focus:outline-none';
@@ -170,6 +171,8 @@ export default function App() {
       </div>
 
       {selectedLog && <DetailModal log={selectedLog} onClose={() => setSelectedLog(null)} />}
+
+      <Toaster />
     </div>
   );
 }

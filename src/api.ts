@@ -1,3 +1,5 @@
+import { showError } from './toast';
+
 const BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8787';
 
 export type LogEntry = {
@@ -15,19 +17,29 @@ export type LogEntry = {
   ipAddress: string;
 };
 
+async function request(path: string): Promise<any> {
+  try {
+    const res = await fetch(`${BASE}${path}`);
+    if (!res.ok) {
+      showError();
+      return null;
+    }
+    return await res.json();
+  } catch {
+    showError();
+    return null;
+  }
+}
+
 export async function fetchAllLogs(): Promise<LogEntry[]> {
-  const res = await fetch(`${BASE}/logs`);
-  const json = await res.json();
-  return json.data;
+  const json = await request('/logs');
+  return json ? json.data : [];
 }
 
 export async function fetchLogDetails(id: string): Promise<any> {
-  const res = await fetch(`${BASE}/logs/${id}/details`);
-  const json = await res.json();
-  return json;
+  return request(`/logs/${id}/details`);
 }
 
 export async function fetchFacets(): Promise<any> {
-  const res = await fetch(`${BASE}/facets`);
-  return res.json();
+  return request('/facets');
 }
