@@ -37,6 +37,15 @@ You are **not expected to fix everything**. We care far more about how you
 prioritise, what you choose to do first, and how you reason about trade-offs
 than about raw output. Think out loud.
 
+## Components
+
+Reusable UI primitives live in `src/components/ui/` (`Button`, `TextInput`,
+`Select`, `Badge`, `StatusBadge`, `Card`, plus a `cn` helper) and are
+re-exported from `src/components/ui/index.ts`. Feature components
+(`LogRow`, `DetailModal`, `Toaster`) live in `src/components/`. New components
+should follow the same conventions: typed props, Tailwind + the design tokens
+in `tailwind.config.js`, one component per file.
+
 ## FINDINGS.md
 
 As you work, keep notes in `FINDINGS.md`: what you spotted, severity, whether

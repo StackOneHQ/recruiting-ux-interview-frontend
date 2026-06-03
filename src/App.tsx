@@ -4,9 +4,7 @@ import type { LogEntry } from './api';
 import { LogRow } from './components/LogRow';
 import { DetailModal } from './components/DetailModal';
 import { Toaster } from './components/Toaster';
-
-const selectClass =
-  'rounded border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 shadow-button focus:border-primary/40 focus:outline-none';
+import { Button, LinkButton, TextInput, Select, Card } from './components/ui';
 
 export default function App() {
   const [logs, setLogs] = useState<LogEntry[]>([]);
@@ -82,15 +80,10 @@ export default function App() {
     <div className="mx-auto max-w-[1100px] px-6 py-8">
       <div className="flex items-start justify-between gap-4">
         <h1 className="text-2xl font-medium text-ink">Request Logs Explorer</h1>
-        <a
-          href={API_DOCS_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded border border-ink-200 bg-white px-3 py-2 text-sm text-ink shadow-button hover:border-ink-300"
-        >
+        <LinkButton href={API_DOCS_URL} target="_blank" rel="noreferrer">
           API docs
           <span aria-hidden className="text-ink-400">↗</span>
-        </a>
+        </LinkButton>
       </div>
       <p className="mt-1 flex items-center gap-3 text-base text-ink-450">
         <span>{filteredLogs.length} logs</span>
@@ -102,13 +95,13 @@ export default function App() {
       </p>
 
       <div className="my-4 flex flex-wrap gap-2">
-        <input
+        <TextInput
           placeholder="Search path, provider, request id..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="min-w-[220px] flex-1 rounded border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-300 shadow-button focus:border-primary/40 focus:shadow-active-focus focus:outline-none"
+          className="min-w-[220px] flex-1"
         />
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectClass}>
+        <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option value="all">All statuses</option>
           {facets &&
             facets.statusCodes.map((c: number, i: number) => (
@@ -116,8 +109,8 @@ export default function App() {
                 {c}
               </option>
             ))}
-        </select>
-        <select value={methodFilter} onChange={(e) => setMethodFilter(e.target.value)} className={selectClass}>
+        </Select>
+        <Select value={methodFilter} onChange={(e) => setMethodFilter(e.target.value)}>
           <option value="all">All methods</option>
           {facets &&
             facets.methods.map((m: string, i: number) => (
@@ -125,8 +118,8 @@ export default function App() {
                 {m}
               </option>
             ))}
-        </select>
-        <select value={providerFilter} onChange={(e) => setProviderFilter(e.target.value)} className={selectClass}>
+        </Select>
+        <Select value={providerFilter} onChange={(e) => setProviderFilter(e.target.value)}>
           <option value="all">All providers</option>
           {facets &&
             facets.providers.map((p: string, i: number) => (
@@ -134,15 +127,15 @@ export default function App() {
                 {p}
               </option>
             ))}
-        </select>
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className={selectClass}>
+        </Select>
+        <Select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
           <option value="timestamp">Newest</option>
           <option value="durationMs">Slowest</option>
           <option value="statusCode">Status</option>
-        </select>
+        </Select>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-ink-200 bg-white shadow-card">
+      <Card>
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b border-ink-200 text-left text-xs font-medium uppercase tracking-wide text-ink-600">
@@ -161,24 +154,14 @@ export default function App() {
             ))}
           </tbody>
         </table>
-      </div>
+      </Card>
 
       <div className="mt-4 flex items-center gap-3 text-sm text-ink-600">
-        <button
-          onClick={() => setPage((p) => Math.max(1, p - 1))}
-          className="rounded border border-ink-200 bg-white px-3 py-1.5 text-ink shadow-button hover:border-ink-300"
-        >
-          Prev
-        </button>
+        <Button onClick={() => setPage((p) => Math.max(1, p - 1))}>Prev</Button>
         <span>
           Page {page} of {totalPages}
         </span>
-        <button
-          onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-          className="rounded border border-ink-200 bg-white px-3 py-1.5 text-ink shadow-button hover:border-ink-300"
-        >
-          Next
-        </button>
+        <Button onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>Next</Button>
       </div>
 
       {selectedLog && <DetailModal log={selectedLog} onClose={() => setSelectedLog(null)} />}
