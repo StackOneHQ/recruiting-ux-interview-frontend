@@ -18,7 +18,8 @@ different API, set `VITE_API_BASE` (e.g. in a `.env` file):
 VITE_API_BASE=https://<the-api-host>
 ```
 
-If no value is set it defaults to `http://localhost:4000`.
+If no value is set it defaults to `http://localhost:8787` (the local Worker dev
+server).
 
 ## Your brief
 
