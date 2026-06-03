@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { fetchAllLogs, fetchFacets } from './api';
+import { fetchAllLogs, fetchFacets, API_DOCS_URL } from './api';
 import type { LogEntry } from './api';
 import { LogRow } from './components/LogRow';
 import { DetailModal } from './components/DetailModal';
@@ -80,7 +80,18 @@ export default function App() {
 
   return (
     <div className="mx-auto max-w-[1100px] px-6 py-8">
-      <h1 className="text-2xl font-medium text-ink">Request Logs Explorer</h1>
+      <div className="flex items-start justify-between gap-4">
+        <h1 className="text-2xl font-medium text-ink">Request Logs Explorer</h1>
+        <a
+          href={API_DOCS_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 rounded border border-ink-200 bg-white px-3 py-2 text-sm text-ink shadow-button hover:border-ink-300"
+        >
+          API docs
+          <span aria-hidden className="text-ink-400">↗</span>
+        </a>
+      </div>
       <p className="mt-1 flex items-center gap-3 text-base text-ink-450">
         <span>{filteredLogs.length} logs</span>
         <span className="flex items-center gap-1.5">

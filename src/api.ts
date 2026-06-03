@@ -2,6 +2,8 @@ import { showError } from './toast';
 
 const BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8787';
 
+export const API_DOCS_URL = `${BASE}/docs`;
+
 export type LogEntry = {
   id: string;
   timestamp: string;

@@ -21,8 +21,8 @@ export function Toaster() {
   if (!toast) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 flex items-center gap-2 rounded-lg border border-error/20 bg-white px-4 py-3 text-sm text-error-foreground shadow-tooltip">
-      <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-error" />
+    <div className="fixed bottom-4 right-4 flex items-center gap-2.5 rounded-lg border-l-4 border-error bg-ink px-4 py-3.5 text-sm font-medium text-white shadow-tooltip">
+      <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-error" />
       {toast.msg}
     </div>
   );
