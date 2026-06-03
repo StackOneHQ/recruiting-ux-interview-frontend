@@ -10,16 +10,14 @@ pnpm install
 pnpm dev
 ```
 
-App runs at http://localhost:5175. It talks to a hosted API — the base URL and
-its Swagger docs URL will be shared with you separately. To point the app at a
-different API, set `VITE_API_BASE` (e.g. in a `.env` file):
+App runs at http://localhost:5175. By default it talks to the hosted API at
+`https://recruiting-ux-interview-api.stackonehq.workers.dev` (and its Swagger
+docs at `/docs`) — no setup required. To point it elsewhere (e.g. a local API),
+set `VITE_API_BASE` in a `.env` file:
 
 ```
-VITE_API_BASE=https://<the-api-host>
+VITE_API_BASE=http://localhost:8787
 ```
-
-If no value is set it defaults to `http://localhost:8787` (the local Worker dev
-server).
 
 ## Your brief
 

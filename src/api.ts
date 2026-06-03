@@ -1,6 +1,6 @@
 import { showError } from './toast';
 
-const BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8787';
+const BASE = import.meta.env.VITE_API_BASE || 'https://recruiting-ux-interview-api.stackonehq.workers.dev';
 
 export const API_DOCS_URL = `${BASE}/docs`;
 
